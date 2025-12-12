@@ -3,7 +3,10 @@ import { BrowserRouter as Router, Routes, Route, Link, useParams, useNavigate } 
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-const api = 'http://localhost:5000';
+const api = process.env.NODE_ENV === 'production' 
+  ? '' 
+  : 'http://localhost:5000';
+
 
 function App() {
   return (
