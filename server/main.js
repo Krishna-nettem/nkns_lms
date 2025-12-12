@@ -14,7 +14,7 @@ const app = express();
 // CORS - handle both development and production
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production' 
-    ? process.env.CLIENT_URL || 'https://nkns-learning-app.herokuapp.com'
+    ? process.env.CLIENT_URL || 'https://nkns-learning-app.onrender.com'
     : 'http://localhost:3000',
   credentials: true
 };
@@ -117,7 +117,7 @@ function checkAdmin(req, res, next) {
 // Get redirect URL based on environment
 const getRedirectUrl = (path = '') => {
   return process.env.NODE_ENV === 'production'
-    ? `${process.env.CLIENT_URL || 'https://nkns-learning-app.herokuapp.com'}${path}`
+    ? `${process.env.CLIENT_URL || 'https://nkns-learning-app.onrender.com'}${path}`
     : `http://localhost:3000${path}`;
 };
 
@@ -260,13 +260,13 @@ app.post('/docs/:id/summarize', async (req, res) => {
 
 // Serve React build in production (IMPORTANT: This goes AFTER all API routes)
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, 'client/build')));
+  app.use(express.static(path.join(__dirname, '../client/build')));
   
   app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'client/build', 'index.html'));
+    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
   });
 }
 
-// Use dynamic port for Heroku
+// Use dynamic port for Render
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`server on ${PORT}`));
